@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>body{width:300px;padding:14px}.big{font-size:28px;font-weight:600}.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 2px}.meter>i{display:block;height:100%;background:var(--accent)}.links{display:flex;gap:8px;margin-top:12px}.links a{flex:1;text-align:center}</style>
+</head><body>
+<h1>Focus Bandit</h1>
+<div id="idle">
+  <label for="goal">What will you work on?</label>
+  <input id="goal" maxlength="140" placeholder="e.g. finish section 3 of the report">
+  <label for="mins">Session length</label>
+  <select id="mins"><option value="25">25 minutes</option><option value="50" selected>50 minutes</option><option value="90">90 minutes</option></select>
+  <div style="margin-top:12px"><button class="primary" id="start" style="width:100%">Start focus session</button></div>
+</div>
+<div id="active" hidden>
+  <div class="muted" id="goalText"></div>
+  <div class="big" id="left"></div>
+  <div class="muted">left in this session</div>
+  <div class="meter"><i id="focusBar"></i></div>
+  <div class="muted" id="focusText"></div>
+  <div style="margin-top:12px"><button id="stop" style="width:100%">End session</button></div>
+</div>
+<div class="links"><a class="btn" href="dashboard.html" target="_blank">Dashboard</a><a class="btn" href="options.html" target="_blank">Settings</a></div>
+<script type="module" src="popup.js"></script>
+</body></html>

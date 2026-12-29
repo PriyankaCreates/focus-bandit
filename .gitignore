@@ -1,0 +1,4 @@
+node_modules/
+results/quick/
+.DS_Store
+*.zip

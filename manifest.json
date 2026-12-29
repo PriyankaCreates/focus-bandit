@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Bandit",
+  "short_name": "Focus Bandit",
+  "version": "0.1.0",
+  "description": "Spots drift from tab-switching patterns, nudges you back during work sessions, and learns on-device which nudges work for you.",
+  "minimum_chrome_version": "116",
+  "background": { "service_worker": "src/extension/background.js", "type": "module" },
+  "action": { "default_popup": "src/extension/popup.html", "default_title": "Focus Bandit" },
+  "options_page": "src/extension/options.html",
+  "permissions": ["tabs", "storage", "alarms", "idle", "scripting", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [{ "resources": ["src/extension/blocked.html"], "matches": ["<all_urls>"] }],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'none'" },
+  "icons": { "16": "src/extension/icons/icon16.png", "48": "src/extension/icons/icon48.png", "128": "src/extension/icons/icon128.png" }
+}

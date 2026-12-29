@@ -1,0 +1,16 @@
+{
+  "name": "focus-bandit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "On-device drift detection and adaptive focus nudges for Chrome",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "evaluate": "node sim/evaluate.js",
+    "evaluate:quick": "node sim/evaluate.js --quick",
+    "figures": "node sim/make_figures.js"
+  },
+  "optionalDependencies": { "@resvg/resvg-js": "^2.6.2" }
+}

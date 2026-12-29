@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; --bg:#ffffff; --surface:#f6f6f6; --text:#191919; --text2:#666666; --line:#e5e5e5; --accent:#257de0; --accent-text:#fff; --good:#008a17; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121212; --surface:#1e1e1e; --text:#efefef; --text2:#9c9c9c; --line:#2e2e2e; --accent:#338ced; --good:#0aac23; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:0 0 10px; } .muted { color:var(--text2); }
+button, .btn { font:inherit; border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:8px; padding:7px 12px; cursor:pointer; text-decoration:none; display:inline-block; }
+button.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+button.danger { color:#ec4647; }
+input, select, textarea { font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; }
+textarea { min-height:110px; font-family: ui-monospace, Menlo, monospace; font-size:12.5px; }
+.card { background:var(--surface); border-radius:12px; padding:16px; }
+.row { display:flex; gap:8px; align-items:center; }
+label { display:block; margin:10px 0 4px; color:var(--text2); font-size:12.5px; }

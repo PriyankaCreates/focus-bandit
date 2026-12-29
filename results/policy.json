@@ -1,0 +1,1145 @@
+{
+ "nUsers": 200,
+ "days": 20,
+ "table": [
+  {
+   "key": "never",
+   "policy": "Never nudge",
+   "focusedPerHour": {
+    "mean": 38.095,
+    "lo": 37.288,
+    "hi": 38.902
+   },
+   "focusedPerHourLate": {
+    "mean": 37.791,
+    "lo": 36.845,
+    "hi": 38.738
+   },
+   "offPerHour": {
+    "mean": 21.905,
+    "lo": 21.098,
+    "hi": 22.712
+   },
+   "nudgesPerHour": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0
+   },
+   "annoyedPerHour": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0
+   },
+   "falseNudgeShare": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0
+   },
+   "rewardPerDecision": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0
+   },
+   "rewardPerDecisionLate": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0
+   }
+  },
+  {
+   "key": "fixedNudge",
+   "policy": "Always subtle nudge",
+   "focusedPerHour": {
+    "mean": 42.952,
+    "lo": 42.228,
+    "hi": 43.676
+   },
+   "focusedPerHourLate": {
+    "mean": 43.316,
+    "lo": 42.493,
+    "hi": 44.139
+   },
+   "offPerHour": {
+    "mean": 17.048,
+    "lo": 16.324,
+    "hi": 17.772
+   },
+   "nudgesPerHour": {
+    "mean": 4.132,
+    "lo": 3.899,
+    "hi": 4.365
+   },
+   "annoyedPerHour": {
+    "mean": 1.463,
+    "lo": 1.312,
+    "hi": 1.615
+   },
+   "falseNudgeShare": {
+    "mean": 0.226,
+    "lo": 0.212,
+    "hi": 0.239
+   },
+   "rewardPerDecision": {
+    "mean": -0.046,
+    "lo": -0.062,
+    "hi": -0.031
+   },
+   "rewardPerDecisionLate": {
+    "mean": -0.046,
+    "lo": -0.069,
+    "hi": -0.024
+   }
+  },
+  {
+   "key": "fixedGoal",
+   "policy": "Always goal reminder",
+   "focusedPerHour": {
+    "mean": 44.694,
+    "lo": 43.988,
+    "hi": 45.4
+   },
+   "focusedPerHourLate": {
+    "mean": 45.013,
+    "lo": 44.218,
+    "hi": 45.809
+   },
+   "offPerHour": {
+    "mean": 15.306,
+    "lo": 14.6,
+    "hi": 16.012
+   },
+   "nudgesPerHour": {
+    "mean": 3.849,
+    "lo": 3.608,
+    "hi": 4.091
+   },
+   "annoyedPerHour": {
+    "mean": 1.612,
+    "lo": 1.427,
+    "hi": 1.797
+   },
+   "falseNudgeShare": {
+    "mean": 0.268,
+    "lo": 0.253,
+    "hi": 0.282
+   },
+   "rewardPerDecision": {
+    "mean": -0.108,
+    "lo": -0.126,
+    "hi": -0.091
+   },
+   "rewardPerDecisionLate": {
+    "mean": -0.125,
+    "lo": -0.15,
+    "hi": -0.101
+   }
+  },
+  {
+   "key": "fixedBreak",
+   "policy": "Always break suggestion",
+   "focusedPerHour": {
+    "mean": 43.807,
+    "lo": 43.226,
+    "hi": 44.389
+   },
+   "focusedPerHourLate": {
+    "mean": 44.136,
+    "lo": 43.464,
+    "hi": 44.807
+   },
+   "offPerHour": {
+    "mean": 13.165,
+    "lo": 12.607,
+    "hi": 13.723
+   },
+   "nudgesPerHour": {
+    "mean": 2.99,
+    "lo": 2.815,
+    "hi": 3.166
+   },
+   "annoyedPerHour": {
+    "mean": 1.268,
+    "lo": 1.136,
+    "hi": 1.399
+   },
+   "falseNudgeShare": {
+    "mean": 0.281,
+    "lo": 0.263,
+    "hi": 0.298
+   },
+   "rewardPerDecision": {
+    "mean": 0.225,
+    "lo": 0.197,
+    "hi": 0.254
+   },
+   "rewardPerDecisionLate": {
+    "mean": 0.315,
+    "lo": 0.279,
+    "hi": 0.35
+   }
+  },
+  {
+   "key": "random",
+   "policy": "Random intervention",
+   "focusedPerHour": {
+    "mean": 43.642,
+    "lo": 43.016,
+    "hi": 44.268
+   },
+   "focusedPerHourLate": {
+    "mean": 43.522,
+    "lo": 42.809,
+    "hi": 44.235
+   },
+   "offPerHour": {
+    "mean": 15.211,
+    "lo": 14.614,
+    "hi": 15.808
+   },
+   "nudgesPerHour": {
+    "mean": 2.971,
+    "lo": 2.816,
+    "hi": 3.127
+   },
+   "annoyedPerHour": {
+    "mean": 1.027,
+    "lo": 0.947,
+    "hi": 1.108
+   },
+   "falseNudgeShare": {
+    "mean": 0.258,
+    "lo": 0.245,
+    "hi": 0.271
+   },
+   "rewardPerDecision": {
+    "mean": 0.071,
+    "lo": 0.057,
+    "hi": 0.085
+   },
+   "rewardPerDecisionLate": {
+    "mean": 0.081,
+    "lo": 0.062,
+    "hi": 0.1
+   }
+  },
+  {
+   "key": "epsGreedy",
+   "policy": "Epsilon-greedy (no context)",
+   "focusedPerHour": {
+    "mean": 42.151,
+    "lo": 41.42,
+    "hi": 42.883
+   },
+   "focusedPerHourLate": {
+    "mean": 41.879,
+    "lo": 41.019,
+    "hi": 42.738
+   },
+   "offPerHour": {
+    "mean": 16.469,
+    "lo": 15.688,
+    "hi": 17.25
+   },
+   "nudgesPerHour": {
+    "mean": 1.638,
+    "lo": 1.53,
+    "hi": 1.746
+   },
+   "annoyedPerHour": {
+    "mean": 0.531,
+    "lo": 0.483,
+    "hi": 0.578
+   },
+   "falseNudgeShare": {
+    "mean": 0.279,
+    "lo": 0.263,
+    "hi": 0.295
+   },
+   "rewardPerDecision": {
+    "mean": 0.168,
+    "lo": 0.15,
+    "hi": 0.187
+   },
+   "rewardPerDecisionLate": {
+    "mean": 0.214,
+    "lo": 0.186,
+    "hi": 0.242
+   }
+  },
+  {
+   "key": "linTSCold",
+   "policy": "Contextual bandit, cold start",
+   "focusedPerHour": {
+    "mean": 43.481,
+    "lo": 42.858,
+    "hi": 44.104
+   },
+   "focusedPerHourLate": {
+    "mean": 43.648,
+    "lo": 42.938,
+    "hi": 44.358
+   },
+   "offPerHour": {
+    "mean": 14.699,
+    "lo": 14.084,
+    "hi": 15.314
+   },
+   "nudgesPerHour": {
+    "mean": 2.394,
+    "lo": 2.285,
+    "hi": 2.503
+   },
+   "annoyedPerHour": {
+    "mean": 0.741,
+    "lo": 0.689,
+    "hi": 0.793
+   },
+   "falseNudgeShare": {
+    "mean": 0.249,
+    "lo": 0.235,
+    "hi": 0.263
+   },
+   "rewardPerDecision": {
+    "mean": 0.173,
+    "lo": 0.156,
+    "hi": 0.19
+   },
+   "rewardPerDecisionLate": {
+    "mean": 0.247,
+    "lo": 0.219,
+    "hi": 0.274
+   }
+  },
+  {
+   "key": "linTSWarm",
+   "policy": "Contextual bandit, population prior (shipped)",
+   "focusedPerHour": {
+    "mean": 43.523,
+    "lo": 42.902,
+    "hi": 44.145
+   },
+   "focusedPerHourLate": {
+    "mean": 43.761,
+    "lo": 43.016,
+    "hi": 44.506
+   },
+   "offPerHour": {
+    "mean": 14.434,
+    "lo": 13.824,
+    "hi": 15.044
+   },
+   "nudgesPerHour": {
+    "mean": 2.262,
+    "lo": 2.159,
+    "hi": 2.364
+   },
+   "annoyedPerHour": {
+    "mean": 0.673,
+    "lo": 0.625,
+    "hi": 0.721
+   },
+   "falseNudgeShare": {
+    "mean": 0.239,
+    "lo": 0.225,
+    "hi": 0.254
+   },
+   "rewardPerDecision": {
+    "mean": 0.209,
+    "lo": 0.188,
+    "hi": 0.229
+   },
+   "rewardPerDecisionLate": {
+    "mean": 0.276,
+    "lo": 0.247,
+    "hi": 0.306
+   }
+  },
+  {
+   "key": "oracle",
+   "policy": "Oracle (knows the hidden state and responses)",
+   "focusedPerHour": {
+    "mean": 46.159,
+    "lo": 45.573,
+    "hi": 46.746
+   },
+   "focusedPerHourLate": {
+    "mean": 46.996,
+    "lo": 46.329,
+    "hi": 47.664
+   },
+   "offPerHour": {
+    "mean": 12.334,
+    "lo": 11.793,
+    "hi": 12.874
+   },
+   "nudgesPerHour": {
+    "mean": 2.281,
+    "lo": 2.134,
+    "hi": 2.427
+   },
+   "annoyedPerHour": {
+    "mean": 0.402,
+    "lo": 0.358,
+    "hi": 0.446
+   },
+   "falseNudgeShare": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0
+   },
+   "rewardPerDecision": {
+    "mean": 0.2,
+    "lo": 0.177,
+    "hi": 0.223
+   },
+   "rewardPerDecisionLate": {
+    "mean": 0.178,
+    "lo": 0.151,
+    "hi": 0.206
+   }
+  }
+ ],
+ "comparisons": {
+  "warm bandit - always nudge: focused min/hour": {
+   "mean": 0.571,
+   "lo": 0.135,
+   "hi": 1.008
+  },
+  "warm bandit - always nudge: annoyed/hour": {
+   "mean": -0.79,
+   "lo": -0.929,
+   "hi": -0.651
+  },
+  "warm bandit - always nudge: nudges/hour": {
+   "mean": -1.87,
+   "lo": -2.05,
+   "hi": -1.691
+  },
+  "warm bandit - never: focused min/hour": {
+   "mean": 5.429,
+   "lo": 4.948,
+   "hi": 5.909
+  },
+  "warm bandit - cold bandit: reward/decision": {
+   "mean": 0.036,
+   "lo": 0.021,
+   "hi": 0.05
+  },
+  "oracle - warm bandit: focused min/hour": {
+   "mean": 2.636,
+   "lo": 2.299,
+   "hi": 2.973
+  },
+  "warm bandit - best fixed arm: reward/decision, days 16-20": {
+   "bestFixed": "fixedBreak",
+   "mean": -0.038,
+   "lo": -0.071,
+   "hi": -0.005
+  }
+ },
+ "curves": {
+  "never": {
+   "rewardPerDecision": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "decisionsPerHour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "focusedPerHour": [
+    36.923,
+    37.744,
+    38.386,
+    39.375,
+    38.519,
+    40.574,
+    40.18,
+    38.025,
+    37.861,
+    37.831,
+    38.482,
+    38.473,
+    40.142,
+    39.017,
+    37.607,
+    38.812,
+    37.067,
+    37.526,
+    37.614,
+    38.464
+   ]
+  },
+  "fixedNudge": {
+   "rewardPerDecision": [
+    -0.042,
+    0.001,
+    -0.015,
+    -0.006,
+    -0.004,
+    -0.066,
+    0.014,
+    0.007,
+    -0.024,
+    -0.024,
+    -0.02,
+    -0.031,
+    -0.032,
+    -0.034,
+    -0.006,
+    -0.049,
+    -0.016,
+    -0.024,
+    -0.044,
+    -0.054
+   ],
+   "decisionsPerHour": [
+    4.371,
+    4.231,
+    4.47,
+    4.445,
+    4.218,
+    3.883,
+    4.142,
+    4.14,
+    4.047,
+    4.049,
+    4.302,
+    4.248,
+    3.388,
+    4.541,
+    3.903,
+    3.947,
+    3.915,
+    3.909,
+    4.003,
+    3.262
+   ],
+   "focusedPerHour": [
+    42.671,
+    43.251,
+    42.268,
+    42.631,
+    42.985,
+    44.36,
+    43.865,
+    43.249,
+    43.347,
+    42.991,
+    41.821,
+    42.542,
+    44.391,
+    42.438,
+    42.759,
+    43.729,
+    43.007,
+    43.058,
+    43.169,
+    45.593
+   ]
+  },
+  "fixedGoal": {
+   "rewardPerDecision": [
+    -0.1,
+    -0.038,
+    -0.041,
+    -0.064,
+    -0.063,
+    -0.072,
+    -0.129,
+    -0.066,
+    -0.085,
+    -0.07,
+    -0.087,
+    -0.122,
+    -0.119,
+    -0.122,
+    -0.105,
+    -0.125,
+    -0.114,
+    -0.119,
+    -0.103,
+    -0.048
+   ],
+   "decisionsPerHour": [
+    3.982,
+    3.843,
+    3.96,
+    3.692,
+    3.841,
+    3.615,
+    3.725,
+    3.801,
+    3.759,
+    3.906,
+    3.828,
+    3.936,
+    3.781,
+    3.719,
+    3.825,
+    3.861,
+    3.741,
+    3.935,
+    3.945,
+    3.413
+   ],
+   "focusedPerHour": [
+    44.169,
+    44.069,
+    43.756,
+    44.611,
+    44.549,
+    45.24,
+    45.727,
+    44.326,
+    45.385,
+    44.92,
+    44.438,
+    44.843,
+    45.712,
+    44.095,
+    45.215,
+    44.705,
+    45.656,
+    44.824,
+    44.676,
+    46.587
+   ]
+  },
+  "fixedBreak": {
+   "rewardPerDecision": [
+    0.11,
+    0.165,
+    0.181,
+    0.196,
+    0.254,
+    0.306,
+    0.253,
+    0.241,
+    0.297,
+    0.312,
+    0.313,
+    0.308,
+    0.373,
+    0.369,
+    0.301,
+    0.315,
+    0.352,
+    0.375,
+    0.344,
+    0.323
+   ],
+   "decisionsPerHour": [
+    3.866,
+    3.693,
+    3.433,
+    3.149,
+    3.141,
+    2.622,
+    3.258,
+    3.055,
+    2.829,
+    3.029,
+    2.775,
+    2.823,
+    2.716,
+    2.805,
+    2.828,
+    2.578,
+    2.627,
+    2.592,
+    2.545,
+    2.391
+   ],
+   "focusedPerHour": [
+    43.606,
+    43.651,
+    43.738,
+    43.687,
+    43.67,
+    46.166,
+    43.907,
+    44.325,
+    43.937,
+    43.324,
+    43.89,
+    43.266,
+    43.662,
+    44.279,
+    43.095,
+    44.236,
+    44.279,
+    44.038,
+    43.885,
+    44.835
+   ]
+  },
+  "random": {
+   "rewardPerDecision": [
+    0.046,
+    0.07,
+    0.104,
+    0.103,
+    0.112,
+    0.077,
+    0.103,
+    0.111,
+    0.111,
+    0.086,
+    0.121,
+    0.09,
+    0.121,
+    0.124,
+    0.089,
+    0.129,
+    0.086,
+    0.126,
+    0.09,
+    0.037
+   ],
+   "decisionsPerHour": [
+    4.42,
+    4.223,
+    4.002,
+    4.239,
+    4.142,
+    4.013,
+    4.43,
+    4.03,
+    3.965,
+    3.851,
+    4.118,
+    3.953,
+    4.046,
+    4.071,
+    3.834,
+    3.59,
+    3.926,
+    3.694,
+    3.591,
+    3.849
+   ],
+   "focusedPerHour": [
+    43.277,
+    43.734,
+    43.868,
+    43.126,
+    43.854,
+    45.865,
+    43.945,
+    43.939,
+    43.727,
+    43.808,
+    43.407,
+    43.768,
+    43.008,
+    44.358,
+    43.611,
+    43.966,
+    43.279,
+    42.667,
+    44.21,
+    43.65
+   ]
+  },
+  "epsGreedy": {
+   "rewardPerDecision": [
+    0.082,
+    0.134,
+    0.148,
+    0.178,
+    0.188,
+    0.264,
+    0.199,
+    0.211,
+    0.212,
+    0.202,
+    0.227,
+    0.229,
+    0.281,
+    0.339,
+    0.236,
+    0.223,
+    0.229,
+    0.265,
+    0.237,
+    0.245
+   ],
+   "decisionsPerHour": [
+    4.784,
+    5.189,
+    5.399,
+    5.583,
+    5.312,
+    4.133,
+    5.457,
+    5.252,
+    5.156,
+    4.916,
+    5.03,
+    5.191,
+    4.484,
+    4.08,
+    4.807,
+    5.139,
+    4.857,
+    4.961,
+    4.722,
+    4.417
+   ],
+   "focusedPerHour": [
+    43.023,
+    42.151,
+    42.029,
+    41.402,
+    42.371,
+    44.099,
+    42.73,
+    42.079,
+    42.224,
+    42.445,
+    41.934,
+    41.713,
+    43.378,
+    45.127,
+    42.427,
+    41.28,
+    42.268,
+    41.602,
+    42.247,
+    41.983
+   ]
+  },
+  "linTSCold": {
+   "rewardPerDecision": [
+    0.081,
+    0.122,
+    0.169,
+    0.158,
+    0.172,
+    0.229,
+    0.251,
+    0.215,
+    0.184,
+    0.225,
+    0.224,
+    0.261,
+    0.315,
+    0.271,
+    0.232,
+    0.28,
+    0.271,
+    0.303,
+    0.273,
+    0.294
+   ],
+   "decisionsPerHour": [
+    4.457,
+    4.367,
+    4.343,
+    4.276,
+    4.002,
+    4.084,
+    3.312,
+    4.167,
+    4.187,
+    3.817,
+    3.806,
+    3.741,
+    3.54,
+    3.474,
+    3.652,
+    3.619,
+    3.56,
+    3.305,
+    3.33,
+    3.752
+   ],
+   "focusedPerHour": [
+    43.32,
+    42.968,
+    43.23,
+    42.843,
+    43.865,
+    44.357,
+    45.597,
+    43.199,
+    43.132,
+    43.688,
+    43.617,
+    43.385,
+    44.213,
+    42.579,
+    44.073,
+    43.452,
+    43.599,
+    43.719,
+    43.608,
+    44.544
+   ]
+  },
+  "linTSWarm": {
+   "rewardPerDecision": [
+    0.136,
+    0.153,
+    0.197,
+    0.188,
+    0.211,
+    0.259,
+    0.279,
+    0.244,
+    0.241,
+    0.239,
+    0.275,
+    0.302,
+    0.331,
+    0.366,
+    0.261,
+    0.283,
+    0.282,
+    0.321,
+    0.31,
+    0.395
+   ],
+   "decisionsPerHour": [
+    4.401,
+    4.241,
+    4.212,
+    4.124,
+    4.151,
+    3.282,
+    4.378,
+    4.134,
+    4.16,
+    3.792,
+    3.86,
+    3.756,
+    3.877,
+    3.016,
+    3.759,
+    3.418,
+    3.579,
+    3.545,
+    3.341,
+    3.707
+   ],
+   "focusedPerHour": [
+    43.568,
+    43.307,
+    43.63,
+    43.281,
+    43.352,
+    46.295,
+    43.108,
+    43.488,
+    42.876,
+    43.594,
+    43.305,
+    43.704,
+    43.275,
+    45.706,
+    43.233,
+    44.252,
+    43.662,
+    43.703,
+    43.699,
+    42.087
+   ]
+  },
+  "oracle": {
+   "rewardPerDecision": [
+    0.253,
+    0.222,
+    0.247,
+    0.238,
+    0.241,
+    0.241,
+    0.227,
+    0.215,
+    0.224,
+    0.198,
+    0.22,
+    0.21,
+    0.173,
+    0.215,
+    0.204,
+    0.204,
+    0.168,
+    0.209,
+    0.176,
+    0.185
+   ],
+   "decisionsPerHour": [
+    3.957,
+    4.113,
+    4.437,
+    4.212,
+    4.483,
+    4.02,
+    4.345,
+    4.709,
+    4.688,
+    5.011,
+    5.063,
+    5.46,
+    5.676,
+    4.729,
+    5.81,
+    5.9,
+    5.986,
+    6.326,
+    6.858,
+    6.85
+   ],
+   "focusedPerHour": [
+    45.667,
+    45.065,
+    45.11,
+    45.972,
+    45.643,
+    46.93,
+    47.525,
+    46.055,
+    46.464,
+    45.669,
+    46.125,
+    45.986,
+    46.926,
+    48.614,
+    45.88,
+    46.967,
+    47,
+    47.011,
+    46.853,
+    48.156
+   ]
+  }
+ },
+ "armChoiceLast40": {
+  "never": {
+   "wait": 0,
+   "nudge": 0,
+   "goal": 0,
+   "break": 0
+  },
+  "fixedNudge": {
+   "wait": 0,
+   "nudge": 1,
+   "goal": 0,
+   "break": 0
+  },
+  "fixedGoal": {
+   "wait": 0,
+   "nudge": 0,
+   "goal": 1,
+   "break": 0
+  },
+  "fixedBreak": {
+   "wait": 0,
+   "nudge": 0,
+   "goal": 0,
+   "break": 1
+  },
+  "random": {
+   "wait": 0.248,
+   "nudge": 0.248,
+   "goal": 0.251,
+   "break": 0.252
+  },
+  "epsGreedy": {
+   "wait": 0.507,
+   "nudge": 0.044,
+   "goal": 0.05,
+   "break": 0.399
+  },
+  "linTSCold": {
+   "wait": 0.342,
+   "nudge": 0.128,
+   "goal": 0.088,
+   "break": 0.442
+  },
+  "linTSWarm": {
+   "wait": 0.348,
+   "nudge": 0.085,
+   "goal": 0.066,
+   "break": 0.501
+  },
+  "oracle": {
+   "wait": 0.552,
+   "nudge": 0.128,
+   "goal": 0.152,
+   "break": 0.168
+  }
+ },
+ "focusedPerHourByStyle": {
+  "binge": {
+   "never": 37.764,
+   "fixedNudge": 41.796,
+   "fixedGoal": 43.556,
+   "fixedBreak": 43.28,
+   "random": 42.876,
+   "epsGreedy": 42.52,
+   "linTSCold": 42.786,
+   "linTSWarm": 42.676,
+   "oracle": 45.018
+  },
+  "flitter": {
+   "never": 37.031,
+   "fixedNudge": 42.9,
+   "fixedGoal": 44.602,
+   "fixedBreak": 43.261,
+   "random": 43.322,
+   "epsGreedy": 41.096,
+   "linTSCold": 43.123,
+   "linTSWarm": 43.041,
+   "oracle": 46.216
+  },
+  "mixed": {
+   "never": 39.582,
+   "fixedNudge": 44.147,
+   "fixedGoal": 45.914,
+   "fixedBreak": 44.923,
+   "random": 44.746,
+   "epsGreedy": 42.941,
+   "linTSCold": 44.556,
+   "linTSWarm": 44.884,
+   "oracle": 47.221
+  }
+ }
+}
