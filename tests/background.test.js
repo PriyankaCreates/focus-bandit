@@ -60,7 +60,7 @@ test('a full focus session through the service worker', async () => {
     await L.alarm({ name: 'focus-tick' });
     if (injected.length === 1 && !store.clicked) {
       const id = store.pending.find((d) => d.arm !== 'wait').id;
-      await send({ type: 'feedback', id, kind: 'notNow' });
+      await send({ type: 'feedback', id, kind: 'notHelpful' });
       store.clicked = true;
     }
   }
@@ -70,6 +70,8 @@ test('a full focus session through the service worker', async () => {
   assert.ok(store.lastTick.p > 0.6, `drift probability ${store.lastTick.p}`);
   assert.ok(injected.length >= 1, 'at least one reminder shown');
   assert.equal(injected[0].target.tabId, 1);
+  // Every reminder card offers "Not helpful".
+  for (const inj of injected) assert.ok(inj.args[0].buttons.some(([kind]) => kind === 'notHelpful'));
 
   await send({ type: 'stop' });
   assert.equal(store.session.active, false);
@@ -80,6 +82,8 @@ test('a full focus session through the service worker', async () => {
   const decisions = Object.values(day.arms).reduce((a, [n]) => a + n, 0);
   assert.ok(decisions >= 3);
   assert.equal(store.model.feedbackCount, 1);
+  assert.equal(store.model.notHelpfulCount, 1);
+  assert.equal(Object.values(day.arms).reduce((a, v) => a + v[2], 0), 1);
   assert.ok(store.model.bandit.n.reduce((a, b) => a + b, 0) === decisions);
   Date.now = realNow;
 });

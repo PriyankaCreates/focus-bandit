@@ -23,7 +23,7 @@ All numbers are from an offline study on simulated users (there is no real user 
 
 - **Focus sessions.** Start a 25, 50 or 90-minute session from the toolbar popup, with an optional goal ("finish section 3").
 - **Drift detection.** Once a minute during a session, the detector scores the last five minutes of tab activity.
-- **Reminders that adapt.** When it thinks you have drifted, the bandit chooses between holding off, a subtle nudge, a goal reminder and a break suggestion. Reminders are small cards in the corner of the page with one-click answers: *Back to work* (jumps to your most recent work tab), *I'm on task*, *Not now*.
+- **Reminders that adapt.** When it thinks you have drifted, the bandit chooses between holding off, a subtle nudge, a goal reminder and a break suggestion. Reminders are small cards in the corner of the page with one-click answers: *Back to work* (jumps to your most recent work tab), *I'm on task* and *Not helpful*. Every reminder type has a *Not helpful* button, and that click goes straight into the bandit's reward.
 - **Blocking.** Sites on your block list redirect to a calm "paused" page during sessions and unblock when the session ends.
 - **Dashboard.** Focus score and productivity score per day with 7-day averages, focused hours per week, a weekday-by-hour heatmap of when you focus best, the sites your drift goes to, which reminders bring you back, and what the model currently prefers in a few typical situations. Every chart has a "Show data" table and hover tooltips, and it follows your light or dark theme.
 
@@ -49,14 +49,14 @@ tab events ──► 5-minute window features ──► drift detector (logistic
                        (what you drift to)          │                         hold off | nudge | goal | break
                                                     │                                     │
                                    reward 2 min later: back on work sites? ◄──────────────┘
-                                   minus a small cost per interruption and a penalty for "Not now"
+                                   minus a small cost per interruption and a penalty for "Not helpful"
 ```
 
 **Drift detector.** Logistic regression on eleven features of the last five minutes: tab switches per minute, distinct sites, time share on listed distracting sites, time share weighted by the learned per-site score, share of switches that land on distracting sites, log mean dwell, share of very short visits (under 15 s), A-B-A ping-pong per minute, time away from the browser, minutes since the last work site, and progress through the session. It ships with weights fitted on simulated training users and then takes small SGD steps on your explicit clicks, with an L2 pull back to the shipped weights so a handful of clicks cannot wreck it. It deliberately ignores the weaker "the nudge worked" signal: those labels are one-sided and in testing they slowly taught the detector to see drift everywhere.
 
 **Per-site model.** A Beta-style estimate per site of how often it is part of an off-task stretch, starting from its category (work, neutral, distracting). It learns distracting sites that are on no list (a cricket score site, a chess site) and unlearns default ones you really work on (lecture videos on YouTube).
 
-**Bandit.** Linear Thompson sampling, one Bayesian linear regression per action over an 8-number context: drift probability, reminders in the last 30 minutes, session progress, afternoon or not, how long the drift has lasted, switching rate and an interaction term. Reward is what the extension can observe two minutes later: 1 if the second minute after the decision was mostly on work-like sites with few switches (or, for a break suggestion, away from the browser), minus a cost of 0.05 to 0.15 per reminder type, minus 0.6 for "Not now" and 0.2 for "I'm on task". "Hold off" is an action too, so the bandit learns when to stay quiet. It starts from a population prior fitted on simulated training users. This is the one-step (bandit) form of reinforcement learning: each decision is scored on its own short-term outcome.
+**Bandit.** Linear Thompson sampling, one Bayesian linear regression per action over an 8-number context: drift probability, reminders in the last 30 minutes, session progress, afternoon or not, how long the drift has lasted, switching rate and an interaction term. Reward is what the extension can observe two minutes later: 1 if the second minute after the decision was mostly on work-like sites with few switches (or, for a break suggestion, away from the browser), minus a cost of 0.05 to 0.15 per reminder type, minus 0.6 for "Not helpful" and 0.2 for "I'm on task". "Hold off" is an action too, so the bandit learns when to stay quiet. It starts from a population prior fitted on simulated training users. This is the one-step (bandit) form of reinforcement learning: each decision is scored on its own short-term outcome.
 
 **One codebase for the extension and the study.** The service worker and the simulator both drive the same `FocusAgent` class (`src/core/agent.js`), and the dashboard and the README figures are drawn by the same chart code (`src/core/charts.js`). The numbers above come from the code that ships.
 
@@ -108,7 +108,7 @@ At the shipped threshold (0.6) the personalised detector flags 59% of off-task m
 | **Contextual bandit, shipped prior** | **43.5 (42.9 to 44.1)** | **2.26** | **0.67** | 24% |
 | Oracle (sees the hidden state) | 46.2 (45.6 to 46.7) | 2.28 | 0.40 | 0% |
 
-"Annoyed" counts reminders the simulated user found annoying, whether or not they clicked "Not now". Full results, per-day learning curves and per-style breakdowns: [`results/policy.json`](results/policy.json), [`results/detector.json`](results/detector.json).
+"Annoyed" counts reminders the simulated user found annoying, whether or not they clicked "Not helpful". Full results, per-day learning curves and per-style breakdowns: [`results/policy.json`](results/policy.json), [`results/detector.json`](results/detector.json).
 
 ![Learning curve](figures/learning_curve.png)
 
@@ -117,8 +117,8 @@ At the shipped threshold (0.6) the personalised detector flags 59% of off-task m
 - **Simulated users, not people.** The simulator is built so that no fixed rule is best and the right reminder depends on the person and the moment, which is the situation a bandit is meant for. Real behaviour will differ, and the effect sizes here say how well the method copes with that kind of world, not how much it will help you. The next step is a small opt-in pilot with real sessions, logging only what the dashboard already keeps.
 - **The reward is a proxy.** "Back on work-like sites two minutes later" misses reading on paper, thinking away from the screen and work on sites the model has not learned. A reminder's effect beyond two minutes is not credited.
 - **The bandit is myopic.** It optimises each decision's short-term outcome, not focus over the whole session. A full RL formulation (for example, with session-level returns) is future work.
-- **"Annoyance" is only partly observed.** The bandit sees "Not now" clicks; silent annoyance is invisible to it, and in the simulation about 30% of annoyance is silent.
-- **Detector labels come from clicks.** Users who never click leave the detector at its shipped weights.
+- **"Annoyance" is observed only when you say so.** Every reminder card has a *Not helpful* button, the click is the largest penalty in the bandit's reward, and the dashboard shows how often you mark each reminder type as not helpful. A reminder you find annoying but just ignore is still invisible; in the simulation about 30% of annoyance is silent like this.
+- **Detector labels come from clicks.** *Not helpful* says the reminder was unwelcome, not whether you were on task, so it trains the bandit but not the drift detector. Users who never click leave the detector at its shipped weights.
 - **The dashboard preview is drawn from simulated data** by the extension's own chart code, not a screenshot of a real profile.
 
 ## Repository layout

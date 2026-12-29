@@ -15,7 +15,7 @@ async function load() {
   const { model } = await get('model');
   const n = model?.bandit?.n?.reduce((a, b) => a + b, 0) ?? 0;
   $('modelInfo').textContent = model
-    ? `The model has made ${n} decisions and learned from ${model.feedbackCount ?? 0} of your clicks so far.`
+    ? `The model has made ${n} decisions and learned from ${model.feedbackCount ?? 0} of your clicks so far (${model.notHelpfulCount ?? 0} reminders marked "Not helpful").`
     : 'The model starts from its built-in prior and adapts once you run focus sessions.';
 }
 

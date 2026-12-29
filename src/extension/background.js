@@ -109,7 +109,7 @@ async function stopSession() {
     if (pending.length) {
       const ctx = await loadAgent();
       const { stats = emptyStats() } = await get('stats');
-      for (const dec of pending) { const out = ctx.agent.resolve(dec, events, session); recordDecision(stats, dec.t, dec.arm, out.success); }
+      for (const dec of pending) { const out = ctx.agent.resolve(dec, events, session); recordDecision(stats, dec.t, dec.arm, out.success, dec.feedback.notHelpful); }
       await saveAgent(ctx);
       await set({ stats });
     }
@@ -152,7 +152,7 @@ async function tick() {
     for (const dec of pending) {
       if (now >= dec.t + DEFAULTS.outcomeMs) {
         const out = agent.resolve(dec, events, session);
-        recordDecision(stats, dec.t, dec.arm, out.success);
+        recordDecision(stats, dec.t, dec.arm, out.success, dec.feedback.notHelpful);
       } else still.push(dec);
     }
 
@@ -180,9 +180,9 @@ async function showReminder(dec, session) {
   const minsLeft = Math.max(1, Math.round((session.end - Date.now()) / 60000));
   const minsIn = Math.round((Date.now() - session.start) / 60000);
   const copy = {
-    nudge: { text: `Still on track? ${minsLeft} min left in this focus session.`, buttons: [['backToWork', 'Back to work'], ['onTask', "I'm on task"]] },
-    goal: { text: session.goal ? `Your goal for this session: "${session.goal}". ${minsLeft} min to go.` : `You set ${minsLeft} more minutes for focused work. Pick one thing to finish.`, buttons: [['backToWork', 'Back to it'], ['onTask', "I'm on task"], ['notNow', 'Not now']] },
-    break: { text: `${minsIn} minutes in. A 5-minute break away from the screen, then back?`, buttons: [['break', 'Taking a break'], ['onTask', "I'm on task"], ['notNow', 'Not now']] },
+    nudge: { text: `Still on track? ${minsLeft} min left in this focus session.`, buttons: [['backToWork', 'Back to work'], ['onTask', "I'm on task"], ['notHelpful', 'Not helpful']] },
+    goal: { text: session.goal ? `Your goal for this session: "${session.goal}". ${minsLeft} min to go.` : `You set ${minsLeft} more minutes for focused work. Pick one thing to finish.`, buttons: [['backToWork', 'Back to it'], ['onTask', "I'm on task"], ['notHelpful', 'Not helpful']] },
+    break: { text: `${minsIn} minutes in. A 5-minute break away from the screen, then back?`, buttons: [['break', 'Taking a break'], ['onTask', "I'm on task"], ['notHelpful', 'Not helpful']] },
   }[dec.arm];
   if (!tab?.id || !/^https?:/.test(tab.url ?? '')) return;
   try {
@@ -235,9 +235,10 @@ async function onFeedback({ id, kind }) {
     const dec = pending.find((d) => d.id === id);
     if (!dec) return;
     if (kind === 'onTask') dec.feedback.onTask = true;
-    else if (kind === 'notNow') dec.feedback.notNow = true;
+    else if (kind === 'notHelpful') dec.feedback.notHelpful = true;
     else dec.feedback.backToWork = true; // "Back to work" or "Taking a break"
-    await set({ pending, model: model ? { ...model, feedbackCount: (model.feedbackCount ?? 0) + 1 } : model });
+    const m = model ? { ...model, feedbackCount: (model.feedbackCount ?? 0) + 1, notHelpfulCount: (model.notHelpfulCount ?? 0) + (kind === 'notHelpful' ? 1 : 0) } : model;
+    await set({ pending, model: m });
   });
   if (kind === 'backToWork') await jumpToWorkTab();
 }

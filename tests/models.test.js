@@ -63,7 +63,7 @@ test('observed outcome: back on work sites counts, scrolling does not', () => {
   const brk = [{ t: 0, host: 'reddit.com' }, { t: 20000, host: null }];
   assert.equal(observeOutcome(brk, 0, ctx, 'break').success, true);
   assert.equal(observeOutcome(brk, 0, ctx, 'nudge').success, false);
-  assert.ok(observeOutcome(back, 0, ctx, 'nudge', { notNow: true }).reward < 0.5);
+  assert.ok(observeOutcome(back, 0, ctx, 'nudge', { notHelpful: true }).reward < 0.5);
 });
 
 test('ranking metrics', () => {

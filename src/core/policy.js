@@ -39,8 +39,9 @@ export function contextVector({ p, recentNudges, progress, hour, driftStreakMin,
 
 /**
  * Observable outcome of a decision, read from the tab stream in the two minutes
- * after it. This is the only reward signal the extension (and therefore the
- * bandit in the simulator) gets: it never sees the user's true state.
+ * after it, plus the user's clicks on the reminder card. This is the only reward
+ * signal the extension (and therefore the bandit in the simulator) gets: it
+ * never sees the user's true state.
  */
 export function observeOutcome(events, tDecision, ctx, arm, feedback = {}) {
   // Read the second minute after the decision, so a quick glance back at work
@@ -63,7 +64,9 @@ export function observeOutcome(events, tDecision, ctx, arm, feedback = {}) {
   let success = active > 0.5 * total && workLike >= 0.6 * active && switches <= 3;
   if (arm === 'break' && away >= 0.5 * total) success = true;
   let r = (success ? 1 : 0) - ARM_COST[arm];
-  if (feedback.notNow) r -= 0.6;
+  // "Not helpful" is the user saying the reminder itself was unwelcome: a direct,
+  // not inferred, annoyance signal, and the largest penalty in the reward.
+  if (feedback.notHelpful) r -= 0.6;
   if (feedback.onTask) r -= 0.2;
   return { success, reward: r };
 }

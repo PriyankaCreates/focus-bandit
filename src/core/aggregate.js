@@ -14,7 +14,7 @@ export function emptyStats() { return { days: {} }; }
 function day(stats, t) {
   const k = dayKey(t);
   if (!stats.days[k]) {
-    stats.days[k] = { sessionMin: 0, onTaskMin: 0, hours: {}, offHosts: {}, arms: Object.fromEntries(ARMS.map((a) => [a, [0, 0]])) };
+    stats.days[k] = { sessionMin: 0, onTaskMin: 0, hours: {}, offHosts: {}, arms: Object.fromEntries(ARMS.map((a) => [a, [0, 0, 0]])) };
   }
   return stats.days[k];
 }
@@ -34,10 +34,12 @@ export function recordMinute(stats, t, { onTask, offHostSeconds = {} }) {
   for (const [host, s] of Object.entries(offHostSeconds)) d.offHosts[host] = (d.offHosts[host] ?? 0) + s;
 }
 
-export function recordDecision(stats, t, arm, success) {
+// Per reminder type: [shown, followed by two minutes back on task, marked "Not helpful"].
+export function recordDecision(stats, t, arm, success, notHelpful = false) {
   const d = day(stats, t);
-  const a = d.arms[arm] ?? [0, 0];
-  a[0] += 1; if (success) a[1] += 1;
+  const a = d.arms[arm] ?? [0, 0, 0];
+  if (a.length < 3) a.push(0);
+  a[0] += 1; if (success) a[1] += 1; if (notHelpful) a[2] += 1;
   d.arms[arm] = a;
 }
 
@@ -115,11 +117,14 @@ export function topDistractors(stats, endT, nDays = 28, k = 6) {
 }
 
 export function armSummary(stats, endT, nDays = 28) {
-  const acc = Object.fromEntries(ARMS.map((a) => [a, [0, 0]]));
+  const acc = Object.fromEntries(ARMS.map((a) => [a, [0, 0, 0]]));
   for (const t of lastDays(endT, nDays)) {
     const d = stats.days[dayKey(t)];
     if (!d) continue;
-    for (const a of ARMS) { const v = d.arms[a] ?? [0, 0]; acc[a][0] += v[0]; acc[a][1] += v[1]; }
+    for (const a of ARMS) { const v = d.arms[a] ?? [0, 0, 0]; acc[a][0] += v[0]; acc[a][1] += v[1]; acc[a][2] += v[2] ?? 0; }
   }
-  return ARMS.map((a) => ({ arm: a, shown: acc[a][0], refocused: acc[a][1], rate: acc[a][0] ? acc[a][1] / acc[a][0] : null }));
+  return ARMS.map((a) => {
+    const [shown, refocused, notHelpful] = acc[a];
+    return { arm: a, shown, refocused, notHelpful, rate: shown ? refocused / shown : null, notHelpfulRate: shown ? notHelpful / shown : null };
+  });
 }

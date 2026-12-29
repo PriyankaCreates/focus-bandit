@@ -24,5 +24,6 @@ export function demoData(endT = Date.now(), days = 35, userId = 424242) {
     bandit = new LinearThompson({ arms: ARMS, dim: b.contextNames.length, kappa: b.kappa, v: b.v, priorMeans: b.priorMeans });
     return { detector: new Detector(MODEL_PRIOR.detector), hostModel: new HostModel(), policy: banditPolicy(bandit) };
   }, { days, seed: userId, stats, startDate });
-  return { stats, model: { bandit: bandit.toJSON(), feedbackCount: res.agent.detector.nUpdates }, demo: true };
+  const notHelpfulCount = res.perDay.reduce((a, d) => a + d.notHelpful, 0);
+  return { stats, model: { bandit: bandit.toJSON(), feedbackCount: res.agent.detector.nUpdates + notHelpfulCount, notHelpfulCount }, demo: true };
 }
