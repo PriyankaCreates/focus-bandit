@@ -39,14 +39,14 @@ $('export').addEventListener('click', async () => {
   const data = await chrome.storage.local.get(null);
   const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'focus-bandit-data.json'; a.click();
+  a.href = URL.createObjectURL(blob); a.download = 'ulysses-data.json'; a.click();
 });
 $('reset').addEventListener('click', async () => {
   if (!confirm('Reset what the model has learned about you? Your history and settings stay.')) return;
   await chrome.runtime.sendMessage({ type: 'resetModel' }); load();
 });
 $('wipe').addEventListener('click', async () => {
-  if (!confirm('Delete all Focus Bandit data on this device, including history, settings and the learned model?')) return;
+  if (!confirm('Delete all Ulysses data on this device, including history, settings and the learned model?')) return;
   await chrome.runtime.sendMessage({ type: 'deleteAll' }); load();
 });
 load();

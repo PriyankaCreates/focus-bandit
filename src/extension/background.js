@@ -192,10 +192,10 @@ async function showReminder(dec, session) {
 
 // Runs inside the page. It only adds a small reminder; it reads nothing from the page.
 function injectToast(payload) {
-  const old = document.getElementById('focus-bandit-toast');
+  const old = document.getElementById('ulysses-toast');
   if (old) old.remove();
   const host = document.createElement('div');
-  host.id = 'focus-bandit-toast';
+  host.id = 'ulysses-toast';
   host.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:2147483647;';
   const root = host.attachShadow({ mode: 'closed' });
   const style = document.createElement('style');

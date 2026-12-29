@@ -1,5 +1,5 @@
 {
-  "name": "focus-bandit",
+  "name": "ulysses",
   "version": "0.1.0",
   "private": true,
   "description": "On-device drift detection and adaptive focus nudges for Chrome",
