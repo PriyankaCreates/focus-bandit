@@ -1,4 +1,6 @@
-# Focus Bandit
+# Ulysses
+
+*In Homer's Odyssey, Ulysses (Odysseus) had his crew tie him to the mast so he could sail past the Sirens without steering toward their song. This Chrome extension does the same for the sites that pull you off task.*
 
 ![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen) ![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-blue) ![Privacy](https://img.shields.io/badge/network%20requests-none-brightgreen) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -34,7 +36,7 @@ All numbers are from an offline study on simulated users (there is no real user 
 1. Download or clone this repo.
 2. Open `chrome://extensions`, switch on **Developer mode** (top right).
 3. Click **Load unpacked** and pick the repo folder (the one with `manifest.json`).
-4. Pin Focus Bandit, open **Settings** to add your block list and work sites, and start a session from the popup.
+4. Pin Ulysses, open **Settings** to add your block list and work sites, and start a session from the popup.
 
 No build step and no dependencies: the extension is plain ES modules. Chrome 116 or later.
 
