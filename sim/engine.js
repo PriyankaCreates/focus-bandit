@@ -39,7 +39,7 @@ export function runUser(params, makeParts, opts = {}) {
   const agent = new FocusAgent({ ...parts, rng });
   const plan = sessionPlan(params, new Rng(params.id * 104729 + 3), days, opts.startDate);
 
-  const perDay = Array.from({ length: days }, () => ({ sessionMin: 0, focusedMin: 0, offMin: 0, breakMin: 0, nudges: 0, annoyed: 0, notNow: 0, decisions: 0, reward: 0, successes: 0, falseNudges: 0 }));
+  const perDay = Array.from({ length: days }, () => ({ sessionMin: 0, focusedMin: 0, offMin: 0, breakMin: 0, nudges: 0, annoyed: 0, notHelpful: 0, decisions: 0, reward: 0, successes: 0, falseNudges: 0 }));
   const logs = [];
   const windows = [];
 
@@ -56,7 +56,7 @@ export function runUser(params, makeParts, opts = {}) {
           const out = agent.resolve(dec, events, session);
           D.reward += out.reward; if (out.success) D.successes++;
           logs.push({ arm: dec.armIdx, x: dec.x, r: out.reward, success: out.success });
-          if (opts.stats) recordDecision(opts.stats, dec.t, dec.arm, out.success);
+          if (opts.stats) recordDecision(opts.stats, dec.t, dec.arm, out.success, dec.feedback.notHelpful);
         } else keep.push(dec);
       }
       pending = keep;
@@ -84,7 +84,7 @@ export function runUser(params, makeParts, opts = {}) {
         D.decisions++;
         if (dec.arm !== 'wait') { D.nudges++; if (!wasOff) D.falseNudges++; }
         if (r.annoyed) D.annoyed++;
-        if (r.fb.notNow) D.notNow++;
+        if (r.fb.notHelpful) D.notHelpful++;
         pending.push(dec);
       }
     }

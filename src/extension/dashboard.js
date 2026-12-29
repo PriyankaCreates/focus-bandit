@@ -59,7 +59,8 @@ export function render({ stats, model, demo }, settings, T) {
 
   const arms = armSummary(stats, now, 28).filter((a) => a.arm !== 'wait');
   $('arms').innerHTML = hbarChart({ T, width: 500, unit: '%', data: arms.map((a, i) => ({ label: ARM_LABELS[a.arm], value: a.rate === null ? 0 : 100 * a.rate, color: T.series[i + 2] })) });
-  $('armsTable').innerHTML = table(['Reminder', 'Shown', 'Back on task', 'Rate'], arms.map((a) => [ARM_LABELS[a.arm], a.shown, a.refocused, a.rate === null ? '–' : `${Math.round(100 * a.rate)}%`]));
+  $('armsTable').innerHTML = table(['Reminder', 'Shown', 'Back on task', 'Rate', 'Marked not helpful'], arms.map((a) => [ARM_LABELS[a.arm], a.shown, a.refocused, a.rate === null ? '–' : `${Math.round(100 * a.rate)}%`, a.notHelpfulRate === null ? '–' : `${a.notHelpful} (${Math.round(100 * a.notHelpfulRate)}%)`]));
+  $('unhelpful').innerHTML = hbarChart({ T, width: 500, unit: '%', data: arms.map((a, i) => ({ label: ARM_LABELS[a.arm], value: a.notHelpfulRate === null ? 0 : 100 * a.notHelpfulRate, color: T.series[i + 2] })) });
 
   $('learned').innerHTML = learnedText(model);
 }
@@ -79,7 +80,8 @@ function learnedText(model) {
     const best = scores.indexOf(Math.max(...scores));
     return [name, ARM_LABELS[ARMS[best]]];
   });
-  return `<p>${decisions} decisions so far, ${model.feedbackCount ?? 0} of them with a click from you. Its current best guess for:</p>` +
+  const nh = model.notHelpfulCount ?? 0;
+  return `<p>${decisions} decisions so far, ${model.feedbackCount ?? 0} of them with a click from you${nh ? `, ${nh} marked not helpful` : ''}. Its current best guess for:</p>` +
     table(['When you drift…', 'it would most likely'], rows) +
     '<p class="muted" style="margin-top:8px">It still tries other options now and then, so these can change as it learns.</p>';
 }

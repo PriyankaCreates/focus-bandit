@@ -163,7 +163,8 @@ export class SimUser {
     if (arm === 'wait') return { fb, annoyed: false, refocused: false };
     const r = this.rng;
     const annoyed = r.bernoulli(this.annoyProb(arm, ctx));
-    if (annoyed && r.bernoulli(0.7)) fb.notNow = true;
+    // Every reminder card has a "Not helpful" button; most annoyed users press it.
+    if (annoyed && r.bernoulli(0.7)) fb.notHelpful = true;
     let refocused = false;
     if (!this.offTask()) {
       if (!annoyed && r.bernoulli(0.5)) fb.onTask = true;

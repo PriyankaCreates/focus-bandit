@@ -29,9 +29,15 @@ test('daily and weekly roll-ups', () => {
 test('reminder outcomes are counted per type', () => {
   const s = emptyStats();
   recordDecision(s, at(2026, 12, 21, 10), 'nudge', true);
-  recordDecision(s, at(2026, 12, 21, 11), 'nudge', false);
+  recordDecision(s, at(2026, 12, 21, 11), 'nudge', false, true);
+  recordDecision(s, at(2026, 12, 21, 12), 'nudge', false);
   const a = armSummary(s, at(2026, 12, 22, 10), 7).find((x) => x.arm === 'nudge');
-  assert.deepEqual([a.shown, a.refocused, a.rate], [2, 1, 0.5]);
+  assert.deepEqual([a.shown, a.refocused, a.notHelpful], [3, 1, 1]);
+  assert.equal(a.notHelpfulRate, 1 / 3);
+  // Days saved before the "Not helpful" count existed still read correctly.
+  s.days['2026-12-20'] = { sessionMin: 1, onTaskMin: 1, hours: {}, offHosts: {}, arms: { nudge: [2, 2] } };
+  const b = armSummary(s, at(2026, 12, 22, 10), 7).find((x) => x.arm === 'nudge');
+  assert.deepEqual([b.shown, b.refocused, b.notHelpful], [5, 3, 1]);
 });
 
 test('charts render valid-looking SVG and escape labels', () => {
